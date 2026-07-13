@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>مسجدِ اقصیٰ — خدا کے گھر کی تعمیر، ایک ساتھ</title>
+<meta name="description" content="مسجدِ اقصیٰ کی تعمیر و تکمیل کے لیے ایک صدقہ جاریہ مہم — ہماری کہانی، موجودہ حالات، اور آپ کے تعاون کا طریقہ۔">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:        #0a1f16;
+    --ink-2:      #0f2a1e;
+    --card:       #12321fcc;
+    --line:       rgba(203,161,53,0.18);
+    --line-strong:rgba(203,161,53,0.38);
+    --paper:      #f4efe1;
+    --paper-dim:  #cfc9b3;
+    --paper-faint:#9a9784;
+    --gold:       #cba135;
+    --gold-soft:  #e6c465;
+    --green-deep: #0d3b28;
+    --easypaisa:  #6cc24a;
+
+    --font-ur: "Noto Nastaliq Urdu", serif;
+    --font-body: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --container: 1120px;
+    --ease: cubic-bezier(.22,.68,.32,1);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    background:var(--ink); color:var(--paper);
+    font-family:var(--font-body);
+    line-height:2.1;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    font-size:28.5px;
+    letter-spacing:0.002em;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .wrap{max-width:var(--container); margin:0 auto; padding:0 22px;}
+  .ltr{direction:ltr; unicode-bidi:isolate; font-family:var(--font-mono);}
+
+  .eyebrow{
+    font-family:var(--font-mono); direction:ltr; text-align:center;
+    text-transform:uppercase; letter-spacing:0.14em; font-size:11px; color:var(--gold);
+  }
+  h1,h2,h3{font-family:var(--font-ur); font-weight:700; color:var(--paper); line-height:1.6; letter-spacing:0.005em;}
+  h3{font-weight:700; color:var(--gold-soft);}
+  p, li, .lede{font-family:var(--font-body);}
+  .display-xl{font-size:clamp(36px,6.6vw,68px); line-height:1.4; font-weight:700;}
+  .display-l{font-size:clamp(29px,4.2vw,46px); font-weight:700;}
+  .display-m{font-size:clamp(23px,2.8vw,30px); font-weight:700;}
+  .lede{font-size:clamp(17px,1.9vw,19.5px); color:var(--paper-dim); line-height:2.1; max-width:62ch; margin:0 auto;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:15px 28px; font-size:15px; font-weight:700; border-radius:4px; border:1px solid transparent;
+    cursor:pointer; transition:transform .35s var(--ease), background .25s ease, border-color .25s ease;
+    font-family:var(--font-ur);
+  }
+  .btn-gold{background:var(--gold); color:#1a1305;}
+  .btn-gold:hover{background:var(--gold-soft); transform:translateY(-2px);}
+  .btn-ghost{background:transparent; color:var(--paper); border-color:var(--line-strong);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft); transform:translateY(-2px);}
+  .btn-ep{background:var(--easypaisa); color:#08210f;}
+  .btn-ep:hover{background:#7fd85f; transform:translateY(-2px);}
+  .btn svg{width:18px; height:18px; flex:none;}
+
+  section{padding:96px 0; position:relative;}
+  @media (max-width:720px){ section{padding:66px 0;} }
+  .center{text-align:center;}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .85s var(--ease), transform .85s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(20px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.03s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.11s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.19s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.27s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.35s;}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:.43s;}
+
+  /* geometric star motif - subtle */
+  .motif{position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(circle, rgba(203,161,53,0.10) 1.4px, transparent 1.4px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(ellipse 65% 55% at 50% 0%, #000 0%, transparent 72%);
+            mask-image:radial-gradient(ellipse 65% 55% at 50% 0%, #000 0%, transparent 72%);
+  }
+
+  /* arch frame - signature motif for photos */
+  .arch-frame{
+    position:relative; overflow:hidden;
+    border-radius:130px 130px 8px 8px;
+    border:1px solid var(--line-strong);
+    background:#081409;
+  }
+  .arch-frame img{width:100%; height:100%; object-fit:cover; display:block;}
+
+  /* ============ NAV ============ */
+  #nav{position:fixed; top:0; inset-inline:0; z-index:200; padding:22px 0; transition:all .4s var(--ease); border-bottom:1px solid transparent;}
+  #nav.scrolled{padding:12px 0; background:rgba(10,31,22,0.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
+  #nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .brand{display:flex; flex-direction:column; align-items:flex-start;}
+  .brand-name{font-size:22px; font-weight:700; color:var(--gold-soft);}
+  .brand-sub{font-family:var(--font-mono); direction:ltr; font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--paper-faint); margin-top:4px;}
+  .nav-links{display:flex; gap:30px;}
+  .nav-links a{font-size:15px; font-weight:600; color:var(--paper-dim);}
+  .nav-links a:hover{color:var(--gold-soft);}
+  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px;}
+  .hamburger span{width:22px; height:1.5px; background:var(--paper);}
+  #mobile-menu{position:fixed; inset:0; background:var(--ink); z-index:250; display:flex; flex-direction:column; padding:24px; transform:translateY(-100%); transition:transform .45s var(--ease);}
+  #mobile-menu.open{transform:translateY(0);}
+  #mobile-menu .close-m{align-self:flex-end; background:none; border:none; color:var(--paper); font-size:30px; padding:8px;}
+  #mobile-menu nav{display:flex; flex-direction:column; gap:4px; margin-top:36px;}
+  #mobile-menu nav a{font-size:26px; padding:14px 0; border-bottom:1px solid var(--line); font-weight:700;}
+  #mobile-menu .m-cta{margin-top:auto; display:flex; flex-direction:column; gap:12px;}
+  @media (max-width:880px){ .nav-links{display:none;} .hamburger{display:flex;} }
+
+  /* ============ HERO ============ */
+  #hero{min-height:100svh; display:flex; align-items:center; padding-top:110px; position:relative; overflow:hidden;}
+  .hero-media{position:absolute; inset:0; z-index:0;}
+  .hero-media img{width:100%; height:100%; object-fit:cover; animation:heroZoom 24s ease-in-out infinite alternate;}
+  @keyframes heroZoom{from{transform:scale(1) translateY(0);} to{transform:scale(1.12) translateY(-1%);}}
+  .hero-media::after{content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(8,14,10,0.66) 0%, rgba(8,14,10,0.42) 32%, rgba(8,14,10,0.82) 82%, var(--ink) 100%);
+  }
+  .hero-inner{position:relative; z-index:2; width:100%; text-align:center; padding:40px 0 60px;}
+  .hero-kicker{font-size:15px; color:var(--gold-soft); margin-bottom:18px; font-weight:600;}
+  .hero-title{max-width:900px; margin:0 auto 22px;}
+  .hero-quote{
+    max-width:640px; margin:34px auto 0; padding:22px 26px; border-radius:6px;
+    border:1px solid var(--line-strong); background:rgba(10,25,17,0.55); backdrop-filter:blur(6px);
+    font-size:16px; color:var(--gold-soft); line-height:1.9;
+  }
+  .hero-quote cite{display:block; margin-top:10px; font-size:12.5px; color:var(--paper-faint); font-style:normal; font-family:var(--font-mono); direction:ltr;}
+  .hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px;}
+
+  /* ============ INTRO VIDEO (LOCAL FILE) ============ */
+  #intro-video{background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .video-container{
+    max-width:880px; margin:0 auto; border-radius:8px; overflow:hidden;
+    border:1px solid var(--line-strong); background:#050a06; box-shadow:0 24px 60px rgba(0,0,0,0.4);
+  }
+  .video-container video{width:100%; aspect-ratio:16/9; display:block; background:#000;}
+  .iv-caption{max-width:640px; margin:20px auto 0; text-align:center; color:var(--paper-dim); font-size:14.5px;}
+
+  /* gallery status badges + detail line */
+  .g-item{position:relative;}
+  .g-badge{
+    position:absolute; top:12px; inset-inline-start:12px; z-index:2;
+    font-family:var(--font-mono); direction:ltr; font-size:10.5px; letter-spacing:.05em;
+    padding:5px 10px; border-radius:20px; font-weight:600; backdrop-filter:blur(4px);
+  }
+  .g-badge.done{background:rgba(108,194,74,0.85); color:#08210f;}
+  .g-badge.progress{background:rgba(203,161,53,0.88); color:#1a1305;}
+  .g-detail{margin-top:4px; font-size:12.5px; color:var(--paper-faint); text-align:center;}
+
+  /* ============ GOALS STRIP ============ */
+  .goal-strip{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--ink-2);}
+  .goal-strip .wrap{display:grid; grid-template-columns:repeat(3,1fr); padding:0;}
+  .goal{padding:32px 26px; border-inline-start:1px solid var(--line); text-align:center;}
+  .goal:first-child{border-inline-start:none;}
+  .goal .g-num{font-family:var(--font-mono); direction:ltr; font-size:11px; color:var(--gold); letter-spacing:.1em; margin-bottom:10px;}
+  .goal h3{font-size:22px; font-weight:700;}
+  @media (max-width:720px){ .goal-strip .wrap{grid-template-columns:1fr;} .goal{border-inline-start:none; border-top:1px solid var(--line);} .goal:first-child{border-top:none;} }
+
+  /* ============ SECTION HEAD ============ */
+  .section-head{text-align:center; max-width:720px; margin:0 auto 54px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head .lede{margin-top:16px;}
+
+  /* ============ JOURNEY / STATUS GALLERY ============ */
+  #journey{background:var(--ink);}
+  .gallery-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:860px){ .gallery-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .gallery-grid{grid-template-columns:1fr;} }
+  .g-item{aspect-ratio:4/3;}
+  .g-item .arch-frame{height:100%;}
+  .g-caption{margin-top:12px; font-size:13.5px; text-align:center; color:var(--paper-dim);}
+
+  /* ============ CHALLENGES ============ */
+  #challenges{background:linear-gradient(180deg, var(--ink) 0%, #0c2519 100%);}
+  .challenge-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  @media (max-width:760px){ .challenge-grid{grid-template-columns:1fr;} }
+  .challenge-item{background:var(--ink); padding:30px 28px;}
+  .challenge-item h3{font-size:22px; margin-bottom:10px; color:var(--gold-soft); font-weight:700; line-height:1.5;}
+  .challenge-item p{font-size:15.5px; color:var(--paper-dim);}
+  .challenge-note{text-align:center; margin-top:36px; color:var(--gold-soft); font-size:16px; max-width:640px; margin-inline:auto;}
+
+  /* ============ ACHIEVEMENTS ============ */
+  #achievements{background:#0c2519;}
+  .ach-layout{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  @media (max-width:860px){ .ach-layout{grid-template-columns:1fr;} }
+  .ach-photos{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ach-photos .arch-frame:first-child{margin-top:34px;}
+  .ach-photos .arch-frame{aspect-ratio:3/4;}
+  .ach-list{list-style:none; display:flex; flex-direction:column; gap:14px;}
+  .ach-list li{display:flex; align-items:flex-start; gap:12px; font-size:15.5px; color:var(--paper-dim);}
+  .ach-list li::before{content:"✓"; flex:none; width:26px; height:26px; border-radius:50%; background:rgba(203,161,53,0.14); color:var(--gold-soft); display:flex; align-items:center; justify-content:center; font-size:13px; margin-top:2px;}
+  .ach-dua{margin-top:22px; color:var(--gold-soft); font-size:15px; line-height:1.9;}
+
+  /* ============ VISION ============ */
+  #vision{background:linear-gradient(180deg, #0c2519 0%, var(--ink) 100%);}
+  .vision-layout{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+  @media (max-width:860px){ .vision-layout{grid-template-columns:1fr;} }
+  .vision-layout .arch-frame{aspect-ratio:2/3; max-width:420px; margin-inline:auto;}
+  .vision-list{list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:22px;}
+  .vision-list li{position:relative; padding-inline-start:22px; font-size:15px; color:var(--paper-dim);}
+  .vision-list li::before{content:"◆"; position:absolute; inset-inline-start:0; top:6px; color:var(--gold); font-size:9px;}
+
+  /* ============ VIDEO CTA ============ */
+  #video-cta{position:relative; overflow:hidden; padding:0; min-height:64vh; display:flex; align-items:center; justify-content:center;}
+  .vcta-bg{position:absolute; inset:0; z-index:0;}
+  .vcta-bg img{width:100%; height:100%; object-fit:cover; animation:heroZoom 28s ease-in-out infinite alternate;}
+  .vcta-bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, var(--ink) 0%, rgba(9,20,14,0.5) 30%, rgba(9,20,14,0.6) 75%, var(--ink) 100%);}
+  .vcta-content{position:relative; z-index:2; text-align:center; max-width:640px; padding:0 24px;}
+  .play-btn{
+    width:84px; height:84px; border-radius:50%; background:rgba(203,161,53,0.16); border:1px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 26px; cursor:pointer;
+    transition:transform .3s var(--ease), background .3s var(--ease); animation:playPulse 2.6s ease-in-out infinite;
+  }
+  .play-btn:hover{transform:scale(1.08); background:rgba(203,161,53,0.28);}
+  .play-btn svg{width:30px; height:30px; color:var(--gold-soft); margin-inline-start:4px;}
+  @keyframes playPulse{0%,100%{box-shadow:0 0 0 0 rgba(203,161,53,.35);} 50%{box-shadow:0 0 0 16px rgba(203,161,53,0);}}
+  .vcta-content h2{margin-bottom:14px;}
+  .vcta-content p{color:var(--paper-dim); font-size:15px; margin-bottom:6px;}
+
+  /* video modal */
+  #videoModal{position:fixed; inset:0; z-index:400; display:none; align-items:center; justify-content:center; background:rgba(5,10,7,0.92); padding:20px;}
+  #videoModal.open{display:flex;}
+  .modal-box{width:100%; max-width:920px; background:#050a06; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden;}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line);}
+  .modal-head span{font-size:14px; color:var(--paper-dim); font-weight:600;}
+  .modal-close{background:none; border:none; color:var(--paper); font-size:24px; padding:4px 10px;}
+  .modal-frame-wrap{position:relative; width:100%; aspect-ratio:16/9; background:#000; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .modal-frame-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .modal-preview{position:relative; width:100%; height:100%;}
+  .modal-preview img{width:100%; height:100%; object-fit:cover; opacity:.55;}
+  .modal-preview-cta{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; padding:20px;}
+  .modal-preview-cta p{color:var(--paper-dim); font-size:13.5px; max-width:40ch;}
+  .modal-fallback{padding:14px 18px; font-size:12.5px; color:var(--paper-faint); text-align:center; border-top:1px solid var(--line);}
+  .modal-fallback a{color:var(--gold-soft); font-weight:600;}
+
+  /* ============ DONATE / CONTACT ============ */
+  #donate{background:linear-gradient(180deg, var(--ink) 0%, #0c2519 100%);}
+  .donate-card{
+    max-width:640px; margin:0 auto; border:1px solid var(--line-strong); background:var(--card); border-radius:8px;
+    padding:40px 34px; text-align:center; backdrop-filter:blur(6px);
+  }
+  .donate-card .ar{font-size:26px; color:var(--gold-soft); margin-bottom:10px; direction:rtl;}
+  .donate-card .tr{font-size:14.5px; color:var(--paper-dim); margin-bottom:26px;}
+  .donate-line{font-size:15px; color:var(--paper-dim); margin-bottom:30px;}
+  .ep-box{
+    background:rgba(108,194,74,0.08); border:1px solid rgba(108,194,74,0.3); border-radius:6px; padding:22px;
+    display:flex; flex-direction:column; gap:6px; margin-bottom:26px;
+  }
+  .ep-label{font-family:var(--font-mono); direction:ltr; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--easypaisa);}
+  .ep-name{font-size:18px; font-weight:700; color:var(--paper);}
+  .ep-number{font-family:var(--font-mono); direction:ltr; font-size:22px; letter-spacing:.03em; color:var(--paper); display:flex; align-items:center; justify-content:center; gap:12px;}
+  .copy-btn{background:transparent; border:1px solid var(--line-strong); color:var(--gold-soft); border-radius:4px; padding:6px 12px; font-family:var(--font-mono); font-size:11px; letter-spacing:.05em;}
+  .copy-btn:hover{border-color:var(--gold);}
+  .donate-actions{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+
+  /* ============ FOOTER ============ */
+  footer{border-top:1px solid var(--line); padding:44px 0 26px; text-align:center;}
+  footer .brand-name{font-size:19px;}
+  footer p{color:var(--paper-faint); font-size:12.5px; margin-top:14px;}
+
+  /* toast */
+  #toast{position:fixed; bottom:26px; inset-inline:0; margin:0 auto; z-index:300; width:max-content; max-width:88vw;
+    background:var(--ink-2); border:1px solid var(--line-strong); border-radius:6px; padding:12px 20px;
+    font-size:13.5px; color:var(--paper); transform:translateY(14px); opacity:0; pointer-events:none; transition:all .4s var(--ease);}
+  #toast.show{transform:translateY(0); opacity:1;}
+
+  ::selection{background:var(--gold); color:#1a1305;}
+
+  /* floating whatsapp button */
+  .fab-wa{
+    position:fixed; inset-inline-end:22px; bottom:22px; z-index:250;
+    width:56px; height:56px; border-radius:50%; background:var(--easypaisa);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,0.4);
+    transition:transform .3s var(--ease);
+  }
+  .fab-wa:hover{transform:scale(1.08);}
+  .fab-wa svg{width:28px; height:28px; color:#08210f;}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="nav">
+  <div class="wrap">
+    <a href="#hero" class="brand">
+      <span class="brand-name">مسجدِ اقصیٰ</span>
+      <span class="brand-sub">MASJID-E-AQSA · BUILDING FUND</span>
+    </a>
+    <nav class="nav-links">
+     <h2> <a href="#journey">ہمارا سفر</a>
+      <a href="#challenges">چیلنجز</a>
+      <a href="#achievements">کامیابیاں</a>
+      <a href="#vision">ہمارا وژن</a>
+      <a href="#donate">عطیہ کریں</a><h2>
+    </nav>
+    <a href="#donate" class="btn btn-gold" style="padding:11px 22px; font-size:14px;">عطیہ کریں</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="مینو کھولیں"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="mobile-menu">
+  <button class="close-m" id="closeMenuBtn" aria-label="بند کریں">&times;</button>
+  <nav>
+  <h2> <a href="#journey" class="m-link">ہمارا سفر</a>
+    <a href="#challenges" class="m-link">چیلنجز</a>
+    <a href="#achievements" class="m-link">کامیابیاں</a>
+    <a href="#vision" class="m-link">ہمارا وژن</a>
+    <a href="#donate" class="m-link">عطیہ کریں</a></h2>
+  </nav>
+  <div class="m-cta">
+    <a href="#donate" class="btn btn-gold btn-block">ابھی عطیہ کریں</a>
+  </div>
+</div>
+
+
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-media">
+    <img src="assets/hero-bg.jpg" alt="مسجدِ اقصیٰ کا تصوراتی منظر">
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-kicker reveal in">ایمان کا سفر · ماضی · حال · مستقبل</div>
+    <h1 class="display-xl hero-title reveal in">خدا کے گھر کی تعمیر<br>ایک ساتھ</h1>
+   <h3> <p class="lede reveal in">مسجدِ اقصیٰ کی تعمیر آپ کی دعاؤں اور تعاون سے مکمل ہو رہی ہے۔ یہ ہماری کہانی ہے — جہاں سے شروع ہوئے، آج کہاں کھڑے ہیں، اور آگے کیا ارادہ ہے۔</p></h3>
+
+    <div class="hero-quote reveal in">
+      "اور جو اللہ کے لیے مسجد بنائے گا، اللہ اس کے لیے جنت میں ایک گھر بنائے گا۔"
+      <cite>— صحیح بخاری</cite>
+    </div>
+
+    <div class="hero-actions reveal in">
+      <a href="#donate" class="btn btn-gold">عطیہ کریں</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO VIDEO ============ -->
+<section id="intro-video">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:34px;">
+      <span class="eyebrow">WATCH OUR STORY</span>
+      <h2 class="display-m" style="margin-top:14px;">تعارفی ویڈیو</h2>
+    </div>
+    <div class="video-container reveal">
+      <video controls preload="metadata" poster="assets/hero-bg.jpg">
+        <source src="video/intro.mp4" type="video/mp4">
+        معذرت، آپ کا براؤزر یہ ویڈیو نہیں چلا سکتا۔
+      </video>
+    </div>
+    <p class="iv-caption">مسجدِ اقصیٰ کی تعمیر کا مختصر تعارفی ویڈیو — نیچے پلے دبا کر دیکھیں۔</p>
+  </div>
+</section>
+
+<!-- ============ GOALS STRIP ============ -->
+<div class="goal-strip">
+  <div class="wrap">
+    <div class="goal"><div class="g-num">01</div><h3>تعمیر کی تکمیل</h3></div>
+    <div class="goal"><div class="g-num">02</div><h3>تعلیم کا آغاز</h3></div>
+    <div class="goal"><div class="g-num">03</div><h3>کمیونٹی کا تسلسل</h3></div>
+  </div>
+</div>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey">
+  <div class="motif"></div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">OUR JOURNEY</span>
+      <h2 class="display-l">آج ہم کہاں کھڑے ہیں</h2>
+      <p class="lede">ابتدائی مرحلے سے لے کر موجودہ حالات تک — یہ ہیں مسجدِ اقصیٰ کی تعمیر کی چند جھلکیاں۔</p>
+    </div>
+
+    <div class="gallery-grid reveal-stagger">
+      <div>
+        <div class="g-item"><span class="g-badge done">مکمل</span><div class="arch-frame"><img src="assets/construction-1.jpg" loading="lazy" alt="مسجد کی تعمیر کا ابتدائی مرحلہ"></div></div>
+        <div class="g-caption">ابتدائی مرحلہ</div>
+       <h2> <div class="g-detail">بنیادوں اور ساخت کا آغاز — یہ کام مکمل ہو چکا ہے</div></h2>
+      </div>
+      <div>
+        <div class="g-item"><span class="g-badge done">مکمل</span><div class="arch-frame"><img src="assets/construction-2.jpg" loading="lazy" alt="زیرِ تعمیر مسجد"></div></div>
+        <div class="g-caption">زیرِ تعمیر</div>
+        <div class="g-detail">دیواروں اور چھت کی تعمیر مکمل ہو چکی ہے</div>
+      </div>
+      <div>
+        <div class="g-item"><span class="g-badge progress">زیرِ تکمیل</span><div class="arch-frame"><img src="assets/construction-3.jpg" loading="lazy" alt="تعمیراتی کام جاری"></div></div>
+        <div class="g-caption">تعمیراتی کام جاری</div>
+        <div class="g-detail">فرنٹ ایلیویشن اور فنشنگ کا کام ابھی باقی ہے</div>
+      </div>
+      <div>
+        <div class="g-item"><span class="g-badge progress">زیرِ تکمیل</span><div class="arch-frame"><img src="assets/construction-4.jpg" loading="lazy" alt="موجودہ تعمیراتی حالات"></div></div>
+        <div class="g-caption">موجودہ حالات</div>
+        <div class="g-detail">بجلی و پانی کے نظام پر کام جاری ہے</div>
+      </div>
+      <div>
+        <div class="g-item"><span class="g-badge progress">زیرِ تکمیل</span><div class="arch-frame"><img src="assets/construction-5.jpg" loading="lazy" alt="مسجد کی موجودہ ساخت"></div></div>
+        <div class="g-caption">موجودہ ساخت</div>
+        <div class="g-detail">وضو خانے اور اندرونی تکمیل کا کام باقی ہے</div>
+      </div>
+      <div>
+        <div class="g-item"><span class="g-badge progress">تازہ ترین</span><div class="arch-frame"><img src="assets/construction-6.jpg" loading="lazy" alt="تعمیر کا حالیہ منظر"></div></div>
+        <div class="g-caption">حالیہ منظر</div>
+        <div class="g-detail">مسجد کی موجودہ اور تازہ ترین صورتحال</div>
+      </div>
+    </div>
+
+    <p class="challenge-note reveal" style="margin-top:36px;">
+      نوٹ: الحمدللہ، مسجد کی بنیادی تعمیر اور اوپری منزل کا ڈھانچہ مکمل ہو چکا ہے اور نماز باجماعت جاری ہے۔ فرنشنگ، بجلی و پانی کے نظام، اور فرنٹ ایلیویشن کا کام تاحال جاری ہے، جس کی تکمیل کے لیے آپ کے تعاون کی ضرورت ہے۔
+    </p>
+  </div>
+</section>
+
+<!-- ============ CHALLENGES ============ -->
+<section id="challenges">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">CHALLENGES</span>
+      <h2 class="display-l">درپیش چیلنجز</h2>
+      <p class="lede">فنڈنگ کی کمی اور وقت کی کمی کے باعث تعمیراتی کام سست پڑ گیا۔ اب بھی کچھ چیلنجز باقی ہیں، جن کے حل کے لیے فوری مالی تعاون درکار ہے۔</p>
+    </div>
+
+    <div class="challenge-grid reveal">
+      <div class="challenge-item">
+        <h3>تعمیراتی اخراجات میں اضافہ</h3>
+        <p>تعمیراتی میٹریل اور مزدوری کی قیمتوں میں مسلسل اضافہ ہو رہا ہے۔</p>
+      </div>
+      <div class="challenge-item">
+        <h3>باقی ماندہ تعمیرات کی تکمیل</h3>
+        <p>مسجد کے کچھ حصے ابھی مکمل نہیں ہوئے جن کی فوری تکمیل ضروری ہے۔</p>
+      </div>
+      <div class="challenge-item">
+        <h3>بجلی اور پانی کے نظام کی بہتری</h3>
+        <p>بنیادی سہولیات جیسے بجلی، پانی اور وضو خانے کو بہتر بنانے کی ضرورت ہے۔</p>
+      </div>
+      <div class="challenge-item">
+        <h3>روزمرہ اخراجات اور دیکھ بھال</h3>
+        <p>مسجد کی صفائی، انتظام اور دیگر روزمرہ ضروریات کے لیے مستقل فنڈز درکار ہیں۔</p>
+      </div>
+    </div>
+    <p class="challenge-note reveal">اللہ تعالیٰ آپ کے مال میں برکت عطا فرمائے اور اس نیک کام میں حصہ لینے والوں کو بہترین اجر عطا کرے، آمین۔</p>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="ach-layout">
+      <div class="reveal">
+      <h3  <span class="eyebrow" style="text-align:start; justify-content:flex-start;">ALHAMDULILLAH</span></h3>
+        <h2 class="display-l" style="margin-top:14px;">ہماری کامیابیاں</h2>
+        <p class="lede" style="margin:16px 0 26px; margin-inline:0;">مسجدِ اقصیٰ کی جماعت اور لوگوں کی مدد سے، الحمدللہ، درج ذیل دینی سرگرمیاں اب باقاعدگی سے جاری ہیں:</p>
+        <ul class="ach-list">
+          <li>پانچ وقت کی نماز باجماعت</li>
+          <li>روزانہ ناظرہ قرآن کی کلاسز</li>
+          <li>قرآن مجید کی تعلیم و تدریس</li>
+          <li>دینی بیانات اور خطبات</li>
+          <li>ہر سال اعتکاف کا انعقاد</li>
+          <li>عیدین کی نمازوں کا اہتمام</li>
+        </ul>
+        <p class="ach-dua">اللہ تعالیٰ اس مسجد کو مزید آباد رکھے اور تمام معاونین کے لیے صدقہ جاریہ بنائے، آمین۔</p>
+      </div>
+      <div class="ach-photos reveal">
+        <div class="arch-frame"><img src="assets/activity-1.jpg" loading="lazy" alt="مسجد میں دینی سرگرمیاں"></div>
+        <div class="arch-frame"><img src="assets/activity-2.jpg" loading="lazy" alt="مسجد میں نماز اور تعلیم"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section id="vision">
+  <div class="wrap">
+    <div class="vision-layout">
+      <div class="reveal">
+        <div class="arch-frame"><img src="assets/vision.jpg" loading="lazy" alt="مسجدِ اقصیٰ کا مکمل تصوراتی نقشہ"></div>
+       
+        <p class="g-caption" style="margin-top:10px;">تعمیر مکمل ہونے کے بعد کی متوقع شکل</p>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow" style="text-align:start; justify-content:flex-start;">OUR VISION</span>
+        <h2 class="display-l" style="margin-top:14px;">ہمارا وژن</h2>
+        <h3><p class="lede" style="margin:16px 0 0; margin-inline:0;">ہم چاہتے ہیں کہ یہ مسجد نہ صرف عبادت کا مرکز ہو بلکہ پورے علاقے کے لیے ایک علمی، روحانی اور سماجی مرکز کی حیثیت اختیار کرے — جہاں لوگ صرف نماز کے لیے نہیں بلکہ علم، تربیت اور رہنمائی کے لیے بھی آئیں۔</p></h3>
+        <ul class="vision-list">
+      <h3>    <li>قرآن و سنت کی تعلیم کو مزید مضبوط کیا جائے</li></h3>
+       <h3></h3>   <li>بچوں اور نوجوانوں کے لیے بہترین دینی و اخلاقی تربیت کا انتظام ہو</li>
+          <li>یہ مسجد علاقے میں اتحاد، امن اور بھائی چارے کی علامت بنے</li>
+          <li>جدید اور دینی تعلیم کے امتزاج سے ایک بہترین سیکھنے کا ماحول فراہم کیا جائے</li>
+          <li>ہر عمر کے افراد کے لیے دینی و اصلاحی پروگرامز کا سلسلہ جاری رہے</li></h3>
+        </ul>
+        <p class="ach-dua">اللہ تعالیٰ سے دعا ہے کہ وہ اس مسجد کو پورے علاقے کے لیے ہدایت اور علم کا روشن مرکز بنا دے، آمین۔</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUTURE GLIMPSE (image banner, no video) ============ -->
+<section id="video-cta">
+  <div class="vcta-bg"><img src="assets/hero-bg.jpg" alt="مستقبل کی ایک جھلک" loading="lazy"></div>
+  <div class="vcta-content reveal">
+    <span class="eyebrow">A GLIMPSE OF THE FUTURE</span>
+    <h2 class="display-m" style="margin-top:14px;">مستقبل کی ایک جھلک</h2>
+    <p>مسجدِ اقصیٰ کے سفر کی ایک جھلک — آغاز سے لے کر آج تک۔</p>
+  </div>
+</section>
+
+
+<!-- ============ DONATE ============ -->
+<section id="donate">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">SADAQAH JARIYAH</span>
+      <h2 class="display-l">جَزَاكَ ٱللَّٰهُ خَيْرًا</h2>
+      <p class="lede">ہر تعاون — بڑا یا چھوٹا — ہمیں تعمیر کے ایک قدم کے قریب لاتا ہے۔ اللہ کے گھر اور اپنے گھر والوں کے لیے صدقہ جاریہ کی حفاظت کیجیے۔</p>
+    </div>
+
+    <div class="donate-card reveal">
+      <div class="ep-box">
+        <span class="ep-label">EASYPAISA</span>
+        <span class="ep-name">Sardar Abdul Shakoor</span>
+        <span class="ep-number" id="epNumber">
+          0313-5591701
+          <button class="copy-btn" id="copyBtn" type="button">کاپی کریں</button>
+        </span>
+      </div>
+      <p class="donate-line">عطیہ کرنے یا رضاکارانہ طور پر خدمت کے لیے ہم سے رابطہ کریں۔<br>
+        <span class="ltr" style="color:var(--gold-soft); font-size:15px; font-weight:600;">WhatsApp / Call: 0313-5591701</span>
+      </p>
+      <div class="donate-actions">
+        <a href="https://wa.me/923135591701" target="_blank" class="btn btn-ep">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>
+          واٹس ایپ پر رابطہ کریں
+        </a>
+        <a href="tel:+923135591701" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.27 1.05L8.5 10.5a11 11 0 0 0 5 5l1.27-1.96a1 1 0 0 1 1.05-.27l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C10.16 21 3 13.84 3 5z"/></svg>
+          کال کریں
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="brand-name">مسجدِ اقصیٰ</div>
+    <p>جزاک اللہ خیران — اللہ آپ کو جزائے خیر دے۔</p>
+    <p>© <span id="year"></span> Masjid-e-Aqsa Building Fund</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/923135591701" target="_blank" class="fab-wa" aria-label="واٹس ایپ پر رابطہ کریں">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg>
+</a>
+
+<div id="toast"></div>
+
+<script>
+/* NAV */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), {passive:true});
+
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const closeMenuBtn = document.getElementById('closeMenuBtn');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburgerBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+closeMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+document.querySelectorAll('.m-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+/* REVEAL ON SCROLL */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+
+/* VIDEO MODAL — reliable preview card that opens the Drive video in a new tab
+   (Google Drive blocks third-party iframe embedding for this file, so we
+   don't rely on that — this avoids ever showing a broken "content blocked" box) */
+const videoModal = document.getElementById('videoModal');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+function openVideoModal(){
+  videoModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeVideoModal(){
+  videoModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('heroWatchBtn').addEventListener('click', openVideoModal);
+document.getElementById('playBtn').addEventListener('click', openVideoModal);
+document.getElementById('modalPlayBtn').addEventListener('click', () => {
+  window.open('https://drive.google.com/file/d/127EJ1srVGNPWjt-Rmbwc2e0jO82AnUZz/view?usp=drive_link', '_blank', 'noopener');
+});
+modalCloseBtn.addEventListener('click', closeVideoModal);
+videoModal.addEventListener('click', (e) => { if(e.target === videoModal) closeVideoModal(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeVideoModal(); });
+
+/* COPY EASYPAISA NUMBER */
+document.getElementById('copyBtn').addEventListener('click', () => {
+  navigator.clipboard.writeText('03135591701').then(() => showToast('نمبر کاپی ہو گیا — 0313-5591701'));
+});
+function showToast(text){
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
